@@ -1,5 +1,6 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { Stage, Layer, Image as KonvaImage, Line } from 'react-konva';
+import Konva from 'konva';
 import { useAppStore } from '../store/useAppStore';
 import { Button } from './ui/Button';
 import { ZoomIn, ZoomOut, RotateCcw, Download, Eye, EyeOff, Eraser } from 'lucide-react';
@@ -23,7 +24,7 @@ export const ImageCanvas: React.FC = () => {
     setBrushSize
   } = useAppStore();
 
-  const stageRef = useRef<any>(null);
+  const stageRef = useRef<Konva.Stage | null>(null);
   const [image, setImage] = useState<HTMLImageElement | null>(null);
   const [stageSize, setStageSize] = useState({ width: 800, height: 600 });
   const [isDrawing, setIsDrawing] = useState(false);
@@ -77,15 +78,13 @@ export const ImageCanvas: React.FC = () => {
     return () => window.removeEventListener('resize', updateSize);
   }, []);
 
-  const handleMouseDown = (e: any) => {
+  const handleMouseDown = (e: Konva.KonvaEventObject<MouseEvent>) => {
     if (selectedTool !== 'mask' || !image) return;
     
     setIsDrawing(true);
     const stage = e.target.getStage();
-    const pos = stage.getPointerPosition();
-    
-    // Use Konva's getRelativePointerPosition for accurate coordinates
     const relativePos = stage.getRelativePointerPosition();
+    if (!relativePos) return;
     
     // Calculate image bounds on the stage
     const imageX = (stageSize.width / canvasZoom - image.width) / 2;
@@ -101,14 +100,12 @@ export const ImageCanvas: React.FC = () => {
     }
   };
 
-  const handleMouseMove = (e: any) => {
+  const handleMouseMove = (e: Konva.KonvaEventObject<MouseEvent>) => {
     if (!isDrawing || selectedTool !== 'mask' || !image) return;
     
     const stage = e.target.getStage();
-    const pos = stage.getPointerPosition();
-    
-    // Use Konva's getRelativePointerPosition for accurate coordinates
     const relativePos = stage.getRelativePointerPosition();
+    if (!relativePos) return;
     
     // Calculate image bounds on the stage
     const imageX = (stageSize.width / canvasZoom - image.width) / 2;
@@ -175,7 +172,7 @@ export const ImageCanvas: React.FC = () => {
   return (
     <div className="flex flex-col h-full">
       {/* Toolbar */}
-      <div className="p-3 border-b border-gray-800 bg-gray-950">
+      <div className="p-3 border-b border-gray-800/50 bg-gray-950/80 backdrop-blur-md">
         <div className="flex items-center justify-between">
           {/* Left side - Zoom controls */}
           <div className="flex items-center space-x-2">
@@ -243,16 +240,18 @@ export const ImageCanvas: React.FC = () => {
       {/* Canvas Area */}
       <div 
         id="canvas-container" 
-        className="flex-1 relative overflow-hidden bg-gray-800"
+        className="flex-1 relative overflow-hidden bg-gray-900"
       >
         {!image && !isGenerating && (
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className="text-center">
-              <div className="text-6xl mb-4">🍌</div>
-              <h2 className="text-xl font-medium text-gray-300 mb-2">
-                Welcome to Nano Banana Framework
+            <div className="text-center p-10 rounded-2xl border border-gray-800/50 bg-gray-900/60 backdrop-blur-sm shadow-2xl max-w-md mx-4">
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-yellow-300 to-yellow-500 flex items-center justify-center mx-auto mb-6 shadow-lg shadow-yellow-400/20">
+                <span className="text-3xl">🍌</span>
+              </div>
+              <h2 className="text-2xl font-bold text-gray-200 mb-2">
+                Welcome to Nano Banana
               </h2>
-              <p className="text-gray-500 max-w-md">
+              <p className="text-gray-500">
                 {selectedTool === 'generate' 
                   ? 'Start by describing what you want to create in the prompt box'
                   : 'Upload an image to begin editing'
@@ -263,9 +262,9 @@ export const ImageCanvas: React.FC = () => {
         )}
 
         {isGenerating && (
-          <div className="absolute inset-0 flex items-center justify-center bg-gray-900/50">
-            <div className="text-center">
-              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-yellow-400 mb-4" />
+          <div className="absolute inset-0 flex items-center justify-center bg-gray-950/60 backdrop-blur-sm">
+            <div className="text-center p-6 rounded-2xl bg-gray-900/80 border border-gray-800/50 shadow-xl">
+              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-yellow-400 mb-4 mx-auto" />
               <p className="text-gray-300">Creating your image...</p>
             </div>
           </div>
@@ -339,7 +338,7 @@ export const ImageCanvas: React.FC = () => {
       </div>
 
       {/* Status Bar */}
-      <div className="p-3 border-t border-gray-800 bg-gray-950">
+      <div className="p-3 border-t border-gray-800/50 bg-gray-950/80 backdrop-blur-md">
         <div className="flex items-center justify-between text-xs text-gray-500">
           <div className="flex items-center space-x-4">
             {brushStrokes.length > 0 && (

@@ -49,8 +49,8 @@ export const PromptHints: React.FC<PromptHintsProps> = ({ open, onOpenChange }) 
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 bg-black/50 z-50" />
-        <Dialog.Content className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-gray-900 border border-gray-700 rounded-lg p-6 w-full max-w-md max-h-[80vh] overflow-y-auto z-50">
+        <Dialog.Overlay className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50" />
+        <Dialog.Content className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-gray-900/95 border border-gray-700/50 rounded-2xl p-6 w-full max-w-md max-h-[80vh] overflow-y-auto z-50 shadow-2xl">
           <div className="flex items-center justify-between mb-4">
             <Dialog.Title className="text-lg font-semibold text-gray-100">
               Prompt Quality Tips
@@ -73,7 +73,7 @@ export const PromptHints: React.FC<PromptHintsProps> = ({ open, onOpenChange }) 
               </div>
             ))}
             
-            <div className="p-4 bg-gray-800 rounded-lg border border-gray-700 mt-6">
+            <div className="p-4 bg-gray-900/80 rounded-xl border border-gray-800/50 mt-6">
               <p className="text-sm text-gray-300">
                 <strong className="text-yellow-400">Best practice:</strong> Write full sentences that describe the complete scene, 
                 not just keywords. Think "paint me a picture with words."

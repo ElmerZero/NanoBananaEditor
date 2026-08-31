@@ -13,6 +13,11 @@ body {
   overflow: hidden;
 }
 
+::selection {
+  background-color: #FDE047;
+  color: #111827;
+}
+
 /* Custom scrollbar for dark theme */
 ::-webkit-scrollbar {
   width: 6px;
