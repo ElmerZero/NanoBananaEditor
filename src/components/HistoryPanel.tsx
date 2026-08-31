@@ -1,7 +1,7 @@
 import React from 'react';
 import { useAppStore } from '../store/useAppStore';
 import { Button } from './ui/Button';
-import { History, Download, Image as ImageIcon, Layers } from 'lucide-react';
+import { History, Download, Image as ImageIcon } from 'lucide-react';
 import { cn } from '../utils/cn';
 import { ImagePreviewModal } from './ImagePreviewModal';
 
@@ -51,10 +51,10 @@ export const HistoryPanel: React.FC = () => {
 
   if (!showHistory) {
     return (
-      <div className="w-8 bg-gray-950 border-l border-gray-800 flex flex-col items-center justify-center">
+      <div className="w-8 bg-gray-950/80 backdrop-blur-md border-l border-gray-800/50 flex flex-col items-center justify-center">
         <button
           onClick={() => setShowHistory(true)}
-          className="w-6 h-16 bg-gray-800 hover:bg-gray-700 rounded-l-lg border border-r-0 border-gray-700 flex items-center justify-center transition-colors group"
+          className="w-6 h-16 bg-gray-800 hover:bg-gray-700 rounded-l-lg border border-r-0 border-gray-700/50 flex items-center justify-center transition-colors group shadow-sm"
           title="Show History Panel"
         >
           <div className="flex flex-col space-y-1">
@@ -68,12 +68,12 @@ export const HistoryPanel: React.FC = () => {
   }
 
   return (
-    <div className="w-80 bg-gray-950 border-l border-gray-800 p-6 flex flex-col h-full">
+    <div className="w-80 bg-gray-950/80 backdrop-blur-md border-l border-gray-800/50 p-5 flex flex-col h-full">
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center space-x-2">
           <History className="h-5 w-5 text-gray-400" />
-          <h3 className="text-sm font-medium text-gray-300">History & Variants</h3>
+          <h3 className="text-sm font-semibold text-gray-300">History & Variants</h3>
         </div>
         <Button
           variant="ghost"
@@ -87,10 +87,10 @@ export const HistoryPanel: React.FC = () => {
       </div>
 
       {/* Variants Grid */}
-      <div className="mb-6 flex-shrink-0">
-        <h4 className="text-xs font-medium text-gray-400 mb-3">Current Variants</h4>
+      <div className="mb-5 flex-shrink-0">
+        <h4 className="text-xs font-semibold text-gray-400 mb-2 uppercase tracking-wider">Current Variants</h4>
         {generations.length === 0 && edits.length === 0 ? (
-          <div className="text-center py-8">
+          <div className="text-center py-8 rounded-xl border border-gray-800/50 bg-gray-900/40">
             <div className="text-4xl mb-2">🖼️</div>
             <p className="text-sm text-gray-500">No generations yet</p>
           </div>
@@ -101,10 +101,10 @@ export const HistoryPanel: React.FC = () => {
               <div
                 key={generation.id}
                 className={cn(
-                  'relative aspect-square rounded-lg border-2 cursor-pointer transition-all duration-200 overflow-hidden',
+                  'relative aspect-square rounded-xl border-2 cursor-pointer transition-all duration-200 overflow-hidden shadow-sm bg-gray-900',
                   selectedGenerationId === generation.id
-                    ? 'border-yellow-400'
-                    : 'border-gray-700 hover:border-gray-600'
+                    ? 'border-yellow-400 ring-2 ring-yellow-400/30'
+                    : 'border-gray-700/60 hover:border-gray-500'
                 )}
                 onClick={() => {
                   selectGeneration(generation.id);
@@ -128,7 +128,7 @@ export const HistoryPanel: React.FC = () => {
                 )}
                 
                 {/* Variant Number */}
-                <div className="absolute top-2 left-2 bg-gray-900/80 text-xs px-2 py-1 rounded">
+                <div className="absolute top-2 left-2 bg-gray-950/80 text-xs px-2 py-1 rounded-lg">
                   #{index + 1}
                 </div>
               </div>
@@ -139,10 +139,10 @@ export const HistoryPanel: React.FC = () => {
               <div
                 key={edit.id}
                 className={cn(
-                  'relative aspect-square rounded-lg border-2 cursor-pointer transition-all duration-200 overflow-hidden',
+                  'relative aspect-square rounded-xl border-2 cursor-pointer transition-all duration-200 overflow-hidden shadow-sm bg-gray-900',
                   selectedEditId === edit.id
-                    ? 'border-yellow-400'
-                    : 'border-gray-700 hover:border-gray-600'
+                    ? 'border-yellow-400 ring-2 ring-yellow-400/30'
+                    : 'border-gray-700/60 hover:border-gray-500'
                 )}
                 onClick={() => {
                   if (edit.outputAssets[0]) {
@@ -165,7 +165,7 @@ export const HistoryPanel: React.FC = () => {
                 )}
                 
                 {/* Edit Label */}
-                <div className="absolute top-2 left-2 bg-purple-900/80 text-xs px-2 py-1 rounded">
+                <div className="absolute top-2 left-2 bg-purple-950/80 text-xs px-2 py-1 rounded-lg">
                   Edit #{index + 1}
                 </div>
               </div>
@@ -176,8 +176,8 @@ export const HistoryPanel: React.FC = () => {
 
       {/* Current Image Info */}
       {(canvasImage || imageDimensions) && (
-        <div className="mb-4 p-3 bg-gray-900 rounded-lg border border-gray-700">
-          <h4 className="text-xs font-medium text-gray-400 mb-2">Current Image</h4>
+        <div className="mb-4 p-3 bg-gray-900/50 rounded-xl border border-gray-800/50">
+          <h4 className="text-xs font-semibold text-gray-400 mb-2 uppercase tracking-wider">Current Image</h4>
           <div className="space-y-1 text-xs text-gray-500">
             {imageDimensions && (
               <div className="flex justify-between">
@@ -194,8 +194,8 @@ export const HistoryPanel: React.FC = () => {
       )}
 
       {/* Generation Details */}
-      <div className="mb-6 p-4 bg-gray-900 rounded-lg border border-gray-700 flex-1 overflow-y-auto min-h-0">
-        <h4 className="text-xs font-medium text-gray-400 mb-2">Generation Details</h4>
+      <div className="mb-5 p-4 bg-gray-900/50 rounded-xl border border-gray-800/50 flex-1 overflow-y-auto min-h-0">
+        <h4 className="text-xs font-semibold text-gray-400 mb-2 uppercase tracking-wider">Generation Details</h4>
         {(() => {
           const gen = generations.find(g => g.id === selectedGenerationId);
           const selectedEdit = edits.find(e => e.id === selectedEditId);
@@ -223,7 +223,7 @@ export const HistoryPanel: React.FC = () => {
                 {/* Reference Images */}
                 {gen.sourceAssets.length > 0 && (
                   <div>
-                    <h5 className="text-xs font-medium text-gray-400 mb-2">Reference Images</h5>
+                    <h5 className="text-xs font-semibold text-gray-400 mb-2 uppercase tracking-wider">Reference Images</h5>
                     <div className="grid grid-cols-2 gap-2">
                       {gen.sourceAssets.map((asset, index) => (
                         <button
@@ -234,7 +234,7 @@ export const HistoryPanel: React.FC = () => {
                             title: `Reference Image ${index + 1}`,
                             description: 'This reference image was used to guide the generation'
                           })}
-                          className="relative aspect-square rounded border border-gray-700 hover:border-gray-600 transition-colors overflow-hidden group"
+                          className="relative aspect-square rounded-xl border border-gray-700/60 hover:border-gray-500 transition-colors overflow-hidden group bg-gray-900 shadow-sm"
                         >
                           <img
                             src={asset.url}
@@ -244,7 +244,7 @@ export const HistoryPanel: React.FC = () => {
                           <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center">
                             <ImageIcon className="h-4 w-4 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
                           </div>
-                          <div className="absolute bottom-1 left-1 bg-gray-900/80 text-xs px-1 py-0.5 rounded text-gray-300">
+                          <div className="absolute bottom-1 left-1 bg-gray-950/80 text-xs px-1 py-0.5 rounded-lg text-gray-300">
                             Ref {index + 1}
                           </div>
                         </button>
@@ -282,7 +282,7 @@ export const HistoryPanel: React.FC = () => {
                 {/* Parent Generation Reference */}
                 {parentGen && (
                   <div>
-                    <h5 className="text-xs font-medium text-gray-400 mb-2">Original Image</h5>
+                    <h5 className="text-xs font-semibold text-gray-400 mb-2 uppercase tracking-wider">Original Image</h5>
                     <button
                       onClick={() => setPreviewModal({
                         open: true,
@@ -307,7 +307,7 @@ export const HistoryPanel: React.FC = () => {
                 {/* Mask Visualization */}
                 {selectedEdit.maskReferenceAsset && (
                   <div>
-                    <h5 className="text-xs font-medium text-gray-400 mb-2">Masked Reference</h5>
+                    <h5 className="text-xs font-semibold text-gray-400 mb-2 uppercase tracking-wider">Masked Reference</h5>
                     <button
                       onClick={() => setPreviewModal({
                         open: true,
@@ -325,7 +325,7 @@ export const HistoryPanel: React.FC = () => {
                       <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center">
                         <ImageIcon className="h-3 w-3 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
                       </div>
-                      <div className="absolute bottom-1 left-1 bg-purple-900/80 text-xs px-1 py-0.5 rounded text-purple-300">
+                      <div className="absolute bottom-1 left-1 bg-purple-950/80 text-xs px-1 py-0.5 rounded-lg text-purple-300">
                         Mask
                       </div>
                     </button>

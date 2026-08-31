@@ -20,7 +20,7 @@ const queryClient = new QueryClient({
 function AppContent() {
   useKeyboardShortcuts();
   
-  const { showPromptPanel, setShowPromptPanel, showHistory, setShowHistory } = useAppStore();
+  const { showPromptPanel, setShowPromptPanel, setShowHistory } = useAppStore();
   
   // Set mobile defaults on mount
   React.useEffect(() => {
@@ -38,7 +38,7 @@ function AppContent() {
   }, [setShowPromptPanel, setShowHistory]);
 
   return (
-    <div className="h-screen bg-gray-900 text-gray-100 flex flex-col font-sans">
+    <div className="h-screen bg-gradient-to-br from-gray-900 via-gray-900 to-gray-950 text-gray-100 flex flex-col font-sans selection:bg-yellow-400 selection:text-gray-900">
       <Header />
       
       <div className="flex-1 flex overflow-hidden">

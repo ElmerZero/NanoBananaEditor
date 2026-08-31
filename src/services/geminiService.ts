@@ -28,7 +28,7 @@ export interface SegmentationRequest {
 export class GeminiService {
   async generateImage(request: GenerationRequest): Promise<string[]> {
     try {
-      const contents: any[] = [{ text: request.prompt }];
+      const contents: ({ text: string } | { inlineData: { mimeType: string; data: string } })[] = [{ text: request.prompt }];
       
       // Add reference images if provided
       if (request.referenceImages && request.referenceImages.length > 0) {
@@ -115,7 +115,7 @@ export class GeminiService {
     }
   }
 
-  async segmentImage(request: SegmentationRequest): Promise<any> {
+  async segmentImage(request: SegmentationRequest): Promise<unknown> {
     try {
       const prompt = [
         { text: `Analyze this image and create a segmentation mask for: ${request.query}
